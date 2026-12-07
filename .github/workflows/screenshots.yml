@@ -1,24 +1,33 @@
-name: Capturas Google Play
+name: Capture game screenshots
 
 on:
   push:
     branches: [main]
     paths:
-      - 'scripts/pong.gd'
+      - 'scripts/**'
+      - 'scenes/**'
+      - 'project.godot'
       - 'tools/capture_store_screenshots.gd'
       - '.github/workflows/screenshots.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
+concurrency:
+  group: game-screenshots
+  cancel-in-progress: false
 
 jobs:
   screenshots:
-    name: Capturas reais do Pong Mobile
+    name: Capture actual Pong screens
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Godot 4.7.2
         uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6 # v2
@@ -35,18 +44,29 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y xvfb
           fi
-          mkdir -p store/screenshots
+          mkdir -p docs/screenshots
           godot --headless --path . --editor --import --quit
           xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --windowed --resolution 960x540 --script res://tools/capture_store_screenshots.gd
           xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --windowed --resolution 960x540 --script res://tools/capture_store_screenshots.gd -- --pro
-          test -s store/screenshots/01-menu.png
-          test -s store/screenshots/02-partida.png
-          test -s store/screenshots/03-vitoria.png
-          test -s store/screenshots/pro/01-menu.png
-          test -s store/screenshots/pro/02-personalizacao.png
-          test -s store/screenshots/pro/03-sobrevivencia.png
-          test -s store/screenshots/pro/04-vitoria.png
-          test -s store/screenshots/pro/05-estatisticas.png
+          test -s docs/screenshots/01-menu.png
+          test -s docs/screenshots/02-partida.png
+          test -s docs/screenshots/03-vitoria.png
+          test -s docs/screenshots/pro/01-menu.png
+          test -s docs/screenshots/pro/02-personalizacao.png
+          test -s docs/screenshots/pro/03-sobrevivencia.png
+          test -s docs/screenshots/pro/04-vitoria.png
+          test -s docs/screenshots/pro/05-estatisticas.png
 
-      # Repo público: validar imagens sem disponibilizar artefatos do workflow.
-      # As capturas versionadas em store/screenshots/ continuam públicas como fonte.
+      - name: Save current screenshot provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          printf '# Capture provenance\n\n- Source commit: %s\n- Godot 4.7.2, Xvfb, 960x540; real render, not physical Android.\n- Free and PRO test states.\n' "$GITHUB_SHA" > docs/screenshots/SOURCES.md
+          git add -- docs/screenshots
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config core.hooksPath /dev/null
+          git commit --no-verify -m 'docs: save real game screenshots [skip ci]'
+          git push origin HEAD:refs/heads/main
