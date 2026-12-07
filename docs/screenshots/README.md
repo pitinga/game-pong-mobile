@@ -1,3 +1,3 @@
-# Screenshot index
+# Actual Pong screenshots
 
-The existing real screenshots are maintained in [store/screenshots](../../store/screenshots), including Free and PRO states. Use Capture game screenshots to refresh them and record source SHA. No duplicate image tree is necessary.
+All Free and PRO screenshots live here. Run Capture game screenshots to refresh the eight PNG files and record the source SHA in SOURCES.md. These are rendered test states, not physical Android QA.

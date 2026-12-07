@@ -38,7 +38,7 @@ O Pong Mobile Pro funciona em celulares Android 7 ou mais recentes com arquitetu
 
 - `store/icon-pro-512.png`: ícone Pro, 512×512.
 - `store/feature-graphic-pro.png`: banner Pro, 1024×500, RGB sem transparência.
-- `store/screenshots/pro/`: capturas reais da versão Pro.
+- `docs/screenshots/pro/`: capturas reais da versão Pro.
 
 ## Política e declarações
 

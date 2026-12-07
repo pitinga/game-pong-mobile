@@ -10,7 +10,7 @@ func _initialize() -> void:
 
 func _capture() -> void:
 	var pro := "--pro" in OS.get_cmdline_user_args()
-	var folder := "res://store/screenshots/pro" if pro else "res://store/screenshots"
+	var folder := "res://docs/screenshots/pro" if pro else "res://docs/screenshots"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
 	var game: Control = load("res://scenes/main.tscn").instantiate()
 	game.is_pro = pro

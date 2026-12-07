@@ -44,26 +44,26 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y xvfb
           fi
-          mkdir -p store/screenshots
+          mkdir -p docs/screenshots
           godot --headless --path . --editor --import --quit
           xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --windowed --resolution 960x540 --script res://tools/capture_store_screenshots.gd
           xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --windowed --resolution 960x540 --script res://tools/capture_store_screenshots.gd -- --pro
-          test -s store/screenshots/01-menu.png
-          test -s store/screenshots/02-partida.png
-          test -s store/screenshots/03-vitoria.png
-          test -s store/screenshots/pro/01-menu.png
-          test -s store/screenshots/pro/02-personalizacao.png
-          test -s store/screenshots/pro/03-sobrevivencia.png
-          test -s store/screenshots/pro/04-vitoria.png
-          test -s store/screenshots/pro/05-estatisticas.png
+          test -s docs/screenshots/01-menu.png
+          test -s docs/screenshots/02-partida.png
+          test -s docs/screenshots/03-vitoria.png
+          test -s docs/screenshots/pro/01-menu.png
+          test -s docs/screenshots/pro/02-personalizacao.png
+          test -s docs/screenshots/pro/03-sobrevivencia.png
+          test -s docs/screenshots/pro/04-vitoria.png
+          test -s docs/screenshots/pro/05-estatisticas.png
 
       - name: Save current screenshot provenance
         shell: bash
         run: |
           set -euo pipefail
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          printf '# Capture provenance\n\n- Source commit: %s\n- Godot 4.7.2, Xvfb, 960x540; real render, not physical Android.\n- Free and PRO test states.\n' "$GITHUB_SHA" > store/screenshots/SOURCES.md
-          git add -- store/screenshots
+          printf '# Capture provenance\n\n- Source commit: %s\n- Godot 4.7.2, Xvfb, 960x540; real render, not physical Android.\n- Free and PRO test states.\n' "$GITHUB_SHA" > docs/screenshots/SOURCES.md
+          git add -- docs/screenshots
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

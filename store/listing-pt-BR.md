@@ -57,7 +57,7 @@ Uma única versão Android: gratuito + desbloqueio Pro por compra no aplicativo.
 
 - Ícone da loja: `store/icon-512.png` — 512×512.
 - Imagem promocional: `store/feature-graphic.png` — 1024×500.
-- Capturas reais: `store/screenshots/` (mínimo de duas para celulares).
+- Capturas reais: `docs/screenshots/` (mínimo de duas para celulares).
 
 ## Pendências antes de enviar
 

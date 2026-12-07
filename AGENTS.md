@@ -2,7 +2,7 @@
 
 Read [README](README.md), [project context](docs/PROJECT_CONTEXT.md), current workflows and tests before changes. Follow the [central roadmap](https://github.com/pitinga/pitinga-development/blob/main/docs/MOBILE-GAMES-ROADMAP.md) and the applicable approved MGS task when accessible; never invent status, expose private planning or create a parallel queue. Preserve established mechanics, Free/PRO behavior, public contracts, Android baseline and user-facing localization. Use English for new engineering documentation and workflow labels; preserve intentional game localization. Use small branches and PRs; run existing Godot regression and smoke tests, verify CI, and do not publish or activate monetization without explicit approval.
 
-Maintain actual game captures in [store/screenshots](store/screenshots), including source commit, state, resolution and environment. Refresh after visible changes; no mockups as evidence. Review code and visuals with the manual AI Project Review action; keep findings private, distinguish vision observations from inference, and disclose missing evidence. Xvfb is not physical Android QA.
+Maintain actual game captures in [docs/screenshots](docs/screenshots/README.md), including source commit, state, resolution and environment. Refresh after visible changes; no mockups as evidence. Review code and visuals with the manual AI Project Review action; keep findings private, distinguish vision observations from inference, and disclose missing evidence. Xvfb is not physical Android QA.
 
 ## Required development references
 
